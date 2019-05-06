@@ -1,0 +1,44 @@
+Welcome to the OMT-Benchmarks wiki!
+
+## Motivation
+
+The development, assessment, and comparison of Optimization Modulo Theory (OMT) algorithms and tools heavily depends on benchmarking. To the best of our knowledge, there is no benchmark environment for OMT, much less one which bears any relation to the number of distinct problem features. We propose a scalable linear, respectively non-linear, constrained optimization problem that is suitable for benchmarking OMT solvers.
+
+This repository provides a Python implementation of the benchmarking environment introduced in the paper: "Constrained Optimization Benchmark for Optimization Modulo Theory: a Cloud Resource Management Problem" by M. Erascu and R. Metes, submitted to SMT2019 workshop.
+
+The reporting of implementation issues as well as suggestions for improvement (or modification) are welcome. Please contact: madalina.erascu___at___e-uvt.ro
+
+## Prerequisites
+
+PyChamrm IDE. The project interpreter must be Python 3.6 together with the libraries installing Z3 and ortools.
+
+## Installation
+Download the project from https://github.com/merascu/Optimization-Modulo-Theory
+
+## Getting Started
+The environment offers three features:
+1. Generation of SMT-LIB files
+2. Generation of benchmarks for OMT
+3. Statistics
+
+## Generation of SMT-LIB files
+
+In the file MainTestFile.py, calling the function 
+
+`runZ3(app_name, offers_name, encoding_name, option)`
+
+where:
+* app_name is the file describing the application. It's schema is available at TODO
+* offers_name is the file containing the VMs offers. It's schema is available at TODO
+* encoding_name is the encoding name. 
+* option can be either `linear` or `nonlinear`
+
+will output (in a suitable directory):
+* a CSV file with running statistics (only for Z3)
+* an SMT-LIB compliant file with the optimization problem (Z3 or OptiMathSAT compliant)
+* an output file with a model (if this is the case) for the optimization problem. If solving the problem takes more than 40 minutes, then no such file will be output.
+
+## Generation of benchmarks for OMT
+@Razvan: TODO
+## Statistics
+@Razvan: TODO
