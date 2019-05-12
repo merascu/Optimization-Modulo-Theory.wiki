@@ -42,12 +42,20 @@ will output (in a suitable directory):
 
 In the file MainTestFile.py, there are two functions that can be called to generate benchmark
 
-`processingBenchmarks_Z3(input_path, output_path, option)` and `processingBenchmarks_OptiMathSAT(input_path, output_path, option)`
+`processingBenchmarks_Z3(input_path, output_path, option)` [1] 
+`processingBenchmarks_OptiMathSAT(input_path, output_path, option)` [2]
 
 where:
 * input_path is the path from where the SMT files will be processed to be converted into benchmarks
-* output_path is the folder where saved benchmarks will be saved 
+* output_path is the directory where saved benchmarks will be saved 
 * option can be either `linear` or `nonlinear`
+
+will output:
+* an SMT-LIB compliant file with the optimization problem with a particular format, namely SMT-LIB format for benchmarks
+
+It is obvious that the function [1] is used to generate the benchmarks for Z3, respectively the function [2] for OptiMathSAT.
+
+
 
 ## Statistics
 @Razvan: TODO
