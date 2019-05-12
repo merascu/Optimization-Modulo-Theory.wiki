@@ -40,10 +40,14 @@ will output (in a suitable directory):
 
 ## Generation of benchmarks for OMT
 
-In the file MainTestFile.py, there are two functions that can be called to generare benchmark
+In the file MainTestFile.py, there are two functions that can be called to generate benchmark
 
 `processingBenchmarks_Z3(input_path, output_path, option)` and `processingBenchmarks_OptiMathSAT(input_path, output_path, option)`
 
+where:
+* input_path is the path from where the SMT files will be processed to be converted into benchmarks
+* output_path is the folder where saved benchmarks will be saved 
+* option can be either `linear` or `nonlinear`
 
 ## Statistics
 @Razvan: TODO
