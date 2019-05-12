@@ -53,7 +53,7 @@ where:
 will output:
 * an SMT-LIB compliant file with the optimization problem with a particular format, namely SMT-LIB format for benchmarks
 
-It is obvious that the function [1] is used to generate the benchmarks for Z3, respectively the function [2] for OptiMathSAT.
+It is obvious that the function [1] is used to generate the benchmarks for 'Z3', respectively the function [2] for 'OptiMathSAT'.
 
 
 
