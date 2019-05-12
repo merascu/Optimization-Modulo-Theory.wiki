@@ -47,7 +47,7 @@ In the file MainTestFile.py, there are two functions that can be called to gener
 
 where:
 * input_path is the path from where the SMT files will be processed to be converted into benchmarks
-* output_path is the directory where saved benchmarks will be saved 
+* output_path is the directory where benchmarks will be saved 
 * option can be either `linear` or `nonlinear`
 
 will output:
@@ -58,4 +58,15 @@ It is obvious that the function [1] is used to generate the benchmarks for `Z3`,
 
 
 ## Statistics
-@Razvan: TODO
+
+In the file MainTestFile.py, calling the function 
+
+`statisticsBest(path_read, path_sol, option)` 
+
+where:
+* path_read is the path from where the csv files will be used to obtain output files
+* path_sol is the directory where  output files will be saved 
+* option can be either `linear` or `nonlinear`
+
+will output:
+* a CSV file TO DO
