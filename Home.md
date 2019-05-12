@@ -39,6 +39,11 @@ will output (in a suitable directory):
 * an output file with a model (if this is the case) for the optimization problem. If solving the problem takes more than 40 minutes, then no such file will be output.
 
 ## Generation of benchmarks for OMT
-@Razvan: TODO
+
+In the file MainTestFile.py, there are two functions that can be called to generare benchmark
+
+`processingBenchmarks_Z3(input_path, output_path, option)` and `processingBenchmarks_OptiMathSAT(input_path, output_path, option)`
+
+
 ## Statistics
 @Razvan: TODO
