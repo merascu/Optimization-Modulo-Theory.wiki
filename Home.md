@@ -69,4 +69,5 @@ where:
 * option can be either `linear` or `nonlinear`
 
 will output:
-* a CSV file TO DO
+* a CSV file, where, next to each application with the number of offers, all the encodings used to resolve the optimization problem are in ascending order according to the average execution time. After each encoding, both the average execution times and their standard deviation appear.
+* a CSV file with a count on each encoding used to resolve the optimization problem for all our SMT files
