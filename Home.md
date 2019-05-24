@@ -28,10 +28,10 @@ In the file MainTestFile.py, calling the function
 `runZ3(app_name, offers_name, encoding_name, option)`
 
 where:
-* app_name is the file describing the application. It's schema is available at TODO
-* offers_name is the file containing the VMs offers. It's schema is available at TODO
-* encoding_name is the encoding name. 
-* option can be either `linear` or `nonlinear`
+* `app_name` is the file describing the application. It's schema is available at TODO
+* `offers_name` is the file containing the VMs offers. It's schema is available at TODO
+* `encoding_name` is the encoding name. 
+* `option` can be either `linear` or `nonlinear`
 
 will output (in a suitable directory):
 * a CSV file with running statistics (only for Z3)
@@ -46,9 +46,9 @@ In the file MainTestFile.py, there are two functions that can be called to gener
 `processingBenchmarks_OptiMathSAT(input_path, output_path, option)` [2]
 
 where:
-* input_path is the path from where the SMT files will be processed to be converted into benchmarks
-* output_path is the directory where benchmarks will be saved 
-* option can be either `linear` or `nonlinear`
+* `input_path` is the path from where the SMT files will be processed to be converted into benchmarks
+* `output_path` is the directory where benchmarks will be saved 
+* `option` can be either `linear` or `nonlinear`
 
 will output:
 * an SMT-LIB compliant file with the optimization problem with a particular format, namely SMT-LIB format for benchmarks
@@ -64,9 +64,9 @@ In the file MainTestFile.py, calling the function
 `statisticsBest(path_read, path_sol, option)` 
 
 where:
-* path_read is the path from where the csv files will be used to obtain output files
-* path_sol is the directory where  output files will be saved 
-* option can be either `linear` or `nonlinear`
+* `path_read` is the path from where the csv files will be used to obtain output files
+* `path_sol` is the directory where  output files will be saved 
+* `option` can be either `linear` or `nonlinear`
 
 will output:
 * a CSV file, where, next to each application with the number of offers, all the encodings used to resolve the optimization problem are in ascending order according to the average execution time. After each encoding, both the average execution times and their standard deviation appear.
