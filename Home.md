@@ -42,19 +42,24 @@ An example of `app_name`:
     "Compute": {"CPU":2, "Memory": 512},
     "Storage": {"StorageType": "HDD", "StorageSize": 1000},
     "operatingSystem": "Linux"
+  },
+    {"id": 3, "name" : "DNSLoadBalancer",
+    "Compute": {"CPU":4, "Memory": 2048},
+    "Storage": {"StorageType": "HDD", "StorageSize": 500},
+    "operatingSystem": "Linux"
   }
 ],
 "restrictions" : [{"type":"LowerBound",  "compsIdList":[1], "bound": 3},
-                  {"type":"RequireProvideDependency", "alphaCompId":3, "betaCompId":1
+                  {"type":"RequireProvideDependency", "alphaCompId":3, "betaCompId":1, "alphaCompIdInstances":7, "betaCompIdInstances":1}
 ]
 }
 ```
 Short explication:  
-`Compute` - numbers of CPU and  memory (in megabits)  
-`Storage` - storage type and storage size (in megabits)  
+`Compute` - numbers of CPU; memory (in MB)  
+`Storage` - storage type and storage size (in GB)  
 `operatingSystem` - type of operating system  
 `restrictions type` : 
-* `LowerBound` - a special case when the number instances corresponding to a set of deployed components, should be less than some values.    
+* `LowerBound` - a special case when the number instances corresponding to a set of deployed components, should be  at least a specified value.    
 * `RequireProvideDependency` - a special case of interaction between components is when one component requires some functionalities offered by other components     
 
 An example of `offers_name`: 
@@ -70,7 +75,8 @@ An example of `offers_name`:
 }    
 ```
 Short explication:  
-`memory`&`storage` are in megabits  
+`memory` in MB  
+`storage` in GB  
 `price` is in USD  
 
 If the `option` is linear, the `encoding_name` can be: `RealReal`, `RealBool`, `IntIntOr`, `IntIntLessThan`, `BV`, `RealPBC` or `RealPBCMultiObjectives`.  
@@ -92,7 +98,7 @@ will output (in a suitable directory):
 
 In the file MainTestFile.py, there are two functions that can be called to generate benchmark
 
-`processingBenchmarks_Z3(input_path, output_path, option)` [1] 
+`processingBenchmarks_Z3(input_path, output_path, option)` [1]  
 `processingBenchmarks_OptiMathSAT(input_path, output_path, option)` [2]
 
 where:
