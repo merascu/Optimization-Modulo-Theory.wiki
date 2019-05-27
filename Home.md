@@ -37,19 +37,14 @@ An example of `app_name`:
 ```
 {
 "application" : "WordPress",
-"comment-general": "From the Zephyrus-ASE paper: at least 3 replicas of Wordpress or at least 7 DNS (we can not capture OR in the UI, we have here the 3 Wordpress replicas); Answer: minimum 4VMs",
 "components" :[
   {"id": 1, "name" : "WordPress",
     "Compute": {"CPU":2, "GPU":"false", "Memory": 512},
     "Storage": {"StorageType": "HDD", "StorageSize": 1000},
-    "Network": {},
-    "keywords": [],
-    "operatingSystem": "Linux",
-    "preferences": {}
+    "operatingSystem": "Linux"
   }
 ],
 "IP" : {"publicIPs": 1, "IPType": "IP4"},
-"comment-restrictions": "RequireProvideDependency to be read as: for 1 instance of component with id 2 there must be at least ",
 "restrictions" : [{"type":"LowerBound",  "compsIdList":[1], "bound": 3},
                   {"type":"LowerBound",  "compsIdList":[2], "bound": 2},
                   {"type":"LowerBound",  "compsIdList":[5], "bound": 2},
@@ -70,8 +65,8 @@ An example of `offers_name`:
 }    
 ```
 
-If the `option` is linear, the `encoding_name` can be: RealReal, RealBool, IntIntOr, IntIntLessThan, BV, RealPBC or RealPBCMultiObjectives.  
-If the `option` is linear, the `encoding_name` can be: RealReal, RealBool, IntIntOr, IntIntLessThan or BV.
+If the `option` is linear, the `encoding_name` can be: `RealReal`, `RealBool`, `IntIntOr`, `IntIntLessThan`, `BV`, `RealPBC` or `RealPBCMultiObjectives`.  
+If the `option` is linear, the `encoding_name` can be: `RealReal`, `RealBool`, `IntIntOr`, `IntIntLessThan` or `BV`.
   
 will output (in a suitable directory):
 * a CSV file with running statistics (only for Z3)
