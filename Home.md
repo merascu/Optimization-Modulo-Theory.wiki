@@ -39,19 +39,24 @@ An example of `app_name`:
 "application" : "WordPress",
 "components" :[
   {"id": 1, "name" : "WordPress",
-    "Compute": {"CPU":2, "GPU":"false", "Memory": 512},
+    "Compute": {"CPU":2, "Memory": 512},
     "Storage": {"StorageType": "HDD", "StorageSize": 1000},
     "operatingSystem": "Linux"
   }
 ],
-"IP" : {"publicIPs": 1, "IPType": "IP4"},
 "restrictions" : [{"type":"LowerBound",  "compsIdList":[1], "bound": 3},
-                  {"type":"LowerBound",  "compsIdList":[2], "bound": 2},
-                  {"type":"LowerBound",  "compsIdList":[5], "bound": 2},
                   {"type":"RequireProvideDependency", "alphaCompId":3, "betaCompId":1
 ]
 }
 ```
+Short explication:  
+`Compute` - numbers of CPU and  memory (in megabits)  
+`Storage` - storage type and storage size (in megabits)  
+`operatingSystem` - type of operating system  
+`restrictions type` : 
+* `LowerBound` - a special case when the number instances corresponding to a set of deployed components, should be less than some values.    
+* `RequireProvideDependency` - a special case of interaction between components is when one component requires some functionalities offered by other components     
+
 An example of `offers_name`: 
 ``` 
 { 
@@ -64,10 +69,20 @@ An example of `offers_name`:
   }
 }    
 ```
+Short explication:  
+`memory`&`storage` are in megabits  
+`price` is in USD  
 
 If the `option` is linear, the `encoding_name` can be: `RealReal`, `RealBool`, `IntIntOr`, `IntIntLessThan`, `BV`, `RealPBC` or `RealPBCMultiObjectives`.  
 If the `option` is linear, the `encoding_name` can be: `RealReal`, `RealBool`, `IntIntOr`, `IntIntLessThan` or `BV`.
-  
+
+Short explication:  
+`RealReal` - all variables have type Real  
+`IntIntOr`/`IntIntLessThan` - all variables have type Int  
+`BV` - all variables are bitvectors
+
+More information:
+     
 will output (in a suitable directory):
 * a CSV file with running statistics (only for Z3)
 * an SMT-LIB compliant file with the optimization problem (Z3 or OptiMathSAT compliant)
