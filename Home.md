@@ -28,8 +28,8 @@ In the file MainTestFile.py, calling the function
 `runZ3(app_name, offers_name, encoding_name, option)`
 
 where:
-* `app_name` is the file describing the application. It's schema is available at TODO
-* `offers_name` is the file containing the VMs offers. It's schema is available at TODO
+* `app_name` is the file describing the application.
+* `offers_name` is the file containing the VMs offers.
 * `encoding_name` is the encoding name. 
 * `option` can be either `linear` or `nonlinear`
 
